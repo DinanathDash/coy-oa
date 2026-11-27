@@ -1,21 +1,57 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Home, Compass, MessageCircle, User } from "lucide-react";
 
 export type TabType = "home" | "discover" | "matches" | "profile";
 
 interface BottomNavProps {
-  currentTab: TabType;
-  onChangeTab: (tab: TabType) => void;
-  matchesCount: number;
+  currentTab?: TabType;
+  onChangeTab?: (tab: TabType) => void;
+  matchesCount?: number;
 }
 
 export default function BottomNav({ currentTab, onChangeTab, matchesCount }: BottomNavProps) {
+  const pathname = usePathname();
+  const [internalMatchesCount, setInternalMatchesCount] = useState(matchesCount ?? 0);
+
+  useEffect(() => {
+    if (matchesCount !== undefined) {
+      setInternalMatchesCount(matchesCount);
+      return;
+    }
+    // Fetch live matches count if not provided
+    fetch("/api/matches")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.success && data.matches) {
+          setInternalMatchesCount(data.matches.length);
+        }
+      })
+      .catch(() => {});
+  }, [matchesCount]);
+
+  // Determine active tab based on pathname or prop
+  let activeTab: TabType = "home";
+  if (currentTab) {
+    activeTab = currentTab;
+  } else if (pathname === "/") {
+    activeTab = "home";
+  } else if (pathname.startsWith("/discover")) {
+    activeTab = "discover";
+  } else if (pathname.startsWith("/chats") || pathname.startsWith("/matches")) {
+    activeTab = "matches";
+  } else if (pathname.startsWith("/profile")) {
+    activeTab = "profile";
+  }
+
   const tabs = [
-    { id: "home" as TabType, label: "Home", icon: Home },
-    { id: "discover" as TabType, label: "Discover", icon: Compass },
-    { id: "matches" as TabType, label: "Chats", icon: MessageCircle, badge: matchesCount },
-    { id: "profile" as TabType, label: "Profile", icon: User },
+    { id: "home" as TabType, label: "Home", href: "/", icon: Home },
+    { id: "discover" as TabType, label: "Discover", href: "/discover", icon: Compass },
+    { id: "matches" as TabType, label: "Chats", href: "/chats", icon: MessageCircle, badge: internalMatchesCount },
+    { id: "profile" as TabType, label: "Profile", href: "/profile", icon: User },
   ];
 
   return (
@@ -23,14 +59,10 @@ export default function BottomNav({ currentTab, onChangeTab, matchesCount }: Bot
       <div className="max-w-md mx-auto h-[68px] px-3 flex items-center justify-around">
         {tabs.map((tab) => {
           const Icon = tab.icon;
-          const isActive = currentTab === tab.id;
+          const isActive = activeTab === tab.id;
 
-          return (
-            <button
-              key={tab.id}
-              onClick={() => onChangeTab(tab.id)}
-              className="relative flex flex-col items-center justify-center py-1 transition-transform active:scale-95 flex-1"
-            >
+          const content = (
+            <div className="relative flex flex-col items-center justify-center py-1 transition-transform active:scale-95 flex-1 w-full">
               {isActive ? (
                 /* Active state matching Image 2: Horizontal pink stadium pill with 2px border and 3px offset shadow */
                 <div className="w-[62px] h-[32px] rounded-full bg-[#FF3D81] border-2 border-[#15121D] shadow-[3px_3px_0px_#15121D] flex items-center justify-center transition-all">
@@ -57,7 +89,25 @@ export default function BottomNav({ currentTab, onChangeTab, matchesCount }: Bot
                   {tab.badge}
                 </span>
               )}
-            </button>
+            </div>
+          );
+
+          if (onChangeTab) {
+            return (
+              <button
+                key={tab.id}
+                onClick={() => onChangeTab(tab.id)}
+                className="flex-1 flex justify-center"
+              >
+                {content}
+              </button>
+            );
+          }
+
+          return (
+            <Link key={tab.id} href={tab.href} className="flex-1 flex justify-center">
+              {content}
+            </Link>
           );
         })}
       </div>

@@ -6,12 +6,12 @@
 
 *A standalone, mobile-first swipe discovery experience designed and built for [Coy](https://getcoy.com) (`app.getcoy.com`).*
 
-[![Next.js](https://img.shields.io/badge/Next.js-16.4-black?logo=next.js)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue?logo=typescript)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38bdf8?logo=tailwindcss)](https://tailwindcss.com/)
-[![Framer Motion](https://img.shields.io/badge/Framer_Motion-14.x-f43f5e?logo=framer)](https://www.framer.com/motion/)
-[![Tests](https://img.shields.io/badge/Tests-25%20Passing-10b981)](./test/suite.ts)
-[![License](https://img.shields.io/badge/License-MIT-purple.svg)](./LICENSE)
+[![Next.js](https://shieldcn.dev/badge/Next.js-16.4-black.svg?logo=nextdotjs)](https://nextjs.org/)
+[![TypeScript](https://shieldcn.dev/badge/TypeScript-5.x-blue.svg?logo=typescript)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://shieldcn.dev/badge/Tailwind_CSS-v4-38bdf8.svg?logo=tailwindcss)](https://tailwindcss.com/)
+[![Framer Motion](https://shieldcn.dev/badge/Framer_Motion-14.x-f43f5e.svg?logo=framer)](https://www.framer.com/motion/)
+[![Tests](https://shieldcn.dev/badge/Tests-25_Passing-10b981.svg)](./test/suite.ts)
+[![License](https://shieldcn.dev/badge/License-MIT-purple.svg)](./LICENSE)
 
 </div>
 
@@ -250,7 +250,7 @@ Developer utility endpoint that clears all recorded swipes and matches, restorin
 
 ## 💾 Data Persistence & Concurrency Safety
 
-Data is stored in [`data/db.json`](file:///Users/dinanathdash/Documents/Projects/coy-oa/data/db.json).
+Data is stored in [`data/db.json`](./data/db.json).
 
 ### Atomic File Writes
 In multi-request environments, simple `fs.writeFileSync` can result in truncated or corrupted JSON if two requests attempt to write simultaneously.
@@ -274,7 +274,7 @@ This guarantees zero file corruption, even under rapid concurrent swipes.
 
 ## 🧪 Automated Testing & Memory Audit
 
-A dedicated test suite is included in [`test/suite.ts`](file:///Users/dinanathdash/Documents/Projects/coy-oa/test/suite.ts), runnable via `npm test`.
+A dedicated test suite is included in [`test/suite.ts`](./test/suite.ts), runnable via `npm test`.
 
 ### Test Coverage (25 / 25 Passed)
 ```bash
@@ -384,7 +384,7 @@ coy-oa/
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/DinanathDash/coy-oa.git
+git clone https://github.com/coy-app/coy-oa.git
 cd coy-oa
 ```
 
@@ -413,5 +413,5 @@ npm test
 ---
 
 <div align="center">
-Built with 💖 for the Coy Team.
+Built for the Coy Team.
 </div>

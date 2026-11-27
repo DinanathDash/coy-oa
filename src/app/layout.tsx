@@ -1,5 +1,13 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
+
+const bricolageGrotesque = localFont({
+  src: "../../public/fonts/bricolage-grotesque.woff2",
+  variable: "--font-bricolage",
+  display: "swap",
+  weight: "200 800",
+});
 
 export const metadata: Metadata = {
   title: "Coy • Discover",
@@ -28,8 +36,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="h-full">
-      <body className="min-h-full flex flex-col justify-between selection:bg-[#FFE4EF] selection:text-[#15121D]">
+    <html lang="en" className={`h-full ${bricolageGrotesque.variable}`}>
+      <head>
+        <link
+          rel="preload"
+          href="/fonts/bricolage-grotesque.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+      </head>
+      <body className={`${bricolageGrotesque.className} min-h-full flex flex-col justify-between selection:bg-[#FFE4EF] selection:text-[#15121D]`}>
         {children}
       </body>
     </html>

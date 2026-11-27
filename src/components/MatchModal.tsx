@@ -78,7 +78,7 @@ export default function MatchModal({ matchedProfile, onClose }: MatchModalProps)
           <div className="mt-6 flex flex-col gap-2.5">
             <a
               href={`https://wa.me/?text=${encodeURIComponent(
-                `Hey ${matchedProfile.name}! We just matched on Coy ❤️`
+                `Hey ${matchedProfile.name}! We just matched on Coy`
               )}`}
               target="_blank"
               rel="noopener noreferrer"

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, useMotionValue, useTransform, PanInfo } from "framer-motion";
-import { MapPin, Sparkles } from "lucide-react";
+import { MapPin, ShieldCheck, Heart, X } from "lucide-react";
 import { PublicProfile } from "@/lib/db";
 
 interface SwipeCardProps {
@@ -63,27 +63,29 @@ export default function SwipeCard({ profile, isFront, onSwipe }: SwipeCardProps)
       transition={{ type: "spring", stiffness: 350, damping: 25 }}
       className="w-full max-w-[360px] h-[min(510px,calc(100dvh-200px))] select-none cursor-grab active:cursor-grabbing rounded-[22px] bg-white border-2 border-[#15121D] shadow-[4px_4px_0px_#15121D] overflow-hidden flex flex-col relative"
     >
-      {/* LIKE Stamp on the LEFT (as requested) */}
+      {/* LIKE Stamp on the LEFT */}
       {isFront && (
         <motion.div
           style={{ opacity: likeOpacity }}
-          className="pointer-events-none absolute top-5 left-5 z-20 px-3 py-1 rounded-xl border-[3px] border-[#FF3D81] bg-white/95 shadow-[3px_3px_0px_#FF3D81] -rotate-12"
+          className="pointer-events-none absolute top-5 left-5 z-20 px-3 py-1 rounded-xl border-[3px] border-[#FF3D81] bg-white/95 shadow-[3px_3px_0px_#FF3D81] -rotate-12 flex items-center gap-1.5"
         >
           <span className="text-lg sm:text-xl font-black text-[#FF3D81] tracking-wider uppercase">
-            LIKE ❤️
+            LIKE
           </span>
+          <Heart className="w-5 h-5 fill-[#FF3D81] text-[#FF3D81]" />
         </motion.div>
       )}
 
-      {/* NOPE/PASS Stamp on the RIGHT (as requested) */}
+      {/* NOPE/PASS Stamp on the RIGHT */}
       {isFront && (
         <motion.div
           style={{ opacity: nopeOpacity }}
-          className="pointer-events-none absolute top-5 right-5 z-20 px-3 py-1 rounded-xl border-[3px] border-[#15121D] bg-white/95 shadow-[3px_3px_0px_#15121D] rotate-12"
+          className="pointer-events-none absolute top-5 right-5 z-20 px-3 py-1 rounded-xl border-[3px] border-[#15121D] bg-white/95 shadow-[3px_3px_0px_#15121D] rotate-12 flex items-center gap-1.5"
         >
           <span className="text-lg sm:text-xl font-black text-[#15121D] tracking-wider uppercase">
-            PASS ✖️
+            PASS
           </span>
+          <X className="w-5 h-5 text-[#15121D] stroke-[3]" />
         </motion.div>
       )}
 
@@ -139,7 +141,7 @@ export default function SwipeCard({ profile, isFront, onSwipe }: SwipeCardProps)
         {/* Coy Double-Blind Badge */}
         <div className="pt-2 flex items-center justify-between text-[10px] text-[#6D6979] border-t border-[#ECE9F2] mt-2">
           <span className="flex items-center gap-1 font-semibold">
-            <Sparkles className="w-3 h-3 text-[#FF3D81]" />
+            <ShieldCheck className="w-3.5 h-3.5 text-[#FF3D81]" />
             100% Anonymous on Coy
           </span>
           <span className="font-mono text-[#6D6979]">Double-Blind</span>

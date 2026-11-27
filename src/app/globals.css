@@ -1,8 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap');
 @import "tailwindcss";
 
+@theme {
+  --font-sans: var(--font-bricolage), 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+}
+
 :root {
-  --font-coy: 'Bricolage Grotesque', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-coy: var(--font-bricolage), 'Bricolage Grotesque', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --coy-pink: #FF3D81;
   --coy-pink-strong: #D81E63;
   --coy-pink-soft: #FFE4EF;
@@ -21,8 +24,19 @@
   --coy-danger: #D92D3A;
 }
 
+*,
+*::before,
+*::after,
+html,
+body,
+input,
+button,
+select,
+textarea {
+  font-family: var(--font-bricolage), 'Bricolage Grotesque', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
 body {
-  font-family: var(--font-coy);
   background-color: var(--coy-soft);
   color: var(--coy-text);
   margin: 0;

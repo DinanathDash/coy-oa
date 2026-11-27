@@ -1,6 +1,6 @@
 "use client";
 
-import { Sparkles, RotateCcw } from "lucide-react";
+import { CheckCircle2, RotateCcw } from "lucide-react";
 
 interface EmptyFeedProps {
   onReset: () => void;
@@ -11,7 +11,7 @@ export default function EmptyFeed({ onReset, isResetting }: EmptyFeedProps) {
   return (
     <div className="w-full max-w-sm rounded-[24px] bg-white border-2 border-[#15121D] shadow-[4px_4px_0px_#15121D] p-8 text-center flex flex-col items-center justify-center my-auto">
       <div className="w-16 h-16 rounded-full bg-[#FFE4EF] border-2 border-[#15121D] shadow-[3px_3px_0px_#15121D] flex items-center justify-center mb-4">
-        <Sparkles className="w-8 h-8 text-[#FF3D81]" />
+        <CheckCircle2 className="w-8 h-8 text-[#FF3D81]" />
       </div>
 
       <h3 className="text-2xl font-black text-[#15121D] tracking-tight">
