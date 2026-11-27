@@ -24,7 +24,7 @@ export default function SwipeCard({ profile, isFront, onSwipe }: SwipeCardProps)
   const x = useMotionValue(0);
 
   // Card rotation based on drag position
-  const rotate = useTransform(x, [-200, 0, 200], [-12, 0, 12]);
+  const rotate = useTransform(x, [-200, 0, 200], [-10, 0, 10]);
 
   // Stamp opacities
   const likeOpacity = useTransform(x, [20, 100], [0, 1]);
@@ -32,12 +32,12 @@ export default function SwipeCard({ profile, isFront, onSwipe }: SwipeCardProps)
 
   // Handle drag end threshold
   const handleDragEnd = (_: any, info: PanInfo) => {
-    const threshold = 100;
+    const threshold = 80;
     if (info.offset.x > threshold) {
-      setExitX(600);
+      setExitX(500);
       onSwipe("like");
     } else if (info.offset.x < -threshold) {
-      setExitX(-600);
+      setExitX(-500);
       onSwipe("pass");
     }
   };
@@ -57,38 +57,38 @@ export default function SwipeCard({ profile, isFront, onSwipe }: SwipeCardProps)
       onDragEnd={handleDragEnd}
       animate={
         exitX !== null
-          ? { x: exitX, opacity: 0, transition: { duration: 0.28, ease: "easeOut" } }
+          ? { x: exitX, opacity: 0, transition: { duration: 0.25, ease: "easeOut" } }
           : { scale: isFront ? 1 : 0.96, y: isFront ? 0 : 8 }
       }
       transition={{ type: "spring", stiffness: 350, damping: 25 }}
-      className="w-full max-w-sm h-[520px] select-none cursor-grab active:cursor-grabbing rounded-[22px] bg-white border-2 border-[#15121D] shadow-[4px_4px_0px_#15121D] overflow-hidden flex flex-col relative"
+      className="w-full max-w-[360px] h-[min(510px,calc(100dvh-200px))] select-none cursor-grab active:cursor-grabbing rounded-[22px] bg-white border-2 border-[#15121D] shadow-[4px_4px_0px_#15121D] overflow-hidden flex flex-col relative"
     >
-      {/* LIKE Stamp */}
+      {/* LIKE Stamp on the LEFT (as requested) */}
       {isFront && (
         <motion.div
           style={{ opacity: likeOpacity }}
-          className="pointer-events-none absolute top-6 right-6 z-20 px-3.5 py-1.5 rounded-xl border-[3px] border-[#FF3D81] bg-white/95 shadow-[3px_3px_0px_#FF3D81] rotate-12"
+          className="pointer-events-none absolute top-5 left-5 z-20 px-3 py-1 rounded-xl border-[3px] border-[#FF3D81] bg-white/95 shadow-[3px_3px_0px_#FF3D81] -rotate-12"
         >
-          <span className="text-xl font-black text-[#FF3D81] tracking-wider uppercase">
+          <span className="text-lg sm:text-xl font-black text-[#FF3D81] tracking-wider uppercase">
             LIKE ❤️
           </span>
         </motion.div>
       )}
 
-      {/* NOPE Stamp */}
+      {/* NOPE/PASS Stamp on the RIGHT (as requested) */}
       {isFront && (
         <motion.div
           style={{ opacity: nopeOpacity }}
-          className="pointer-events-none absolute top-6 left-6 z-20 px-3.5 py-1.5 rounded-xl border-[3px] border-[#15121D] bg-white/95 shadow-[3px_3px_0px_#15121D] -rotate-12"
+          className="pointer-events-none absolute top-5 right-5 z-20 px-3 py-1 rounded-xl border-[3px] border-[#15121D] bg-white/95 shadow-[3px_3px_0px_#15121D] rotate-12"
         >
-          <span className="text-xl font-black text-[#15121D] tracking-wider uppercase">
+          <span className="text-lg sm:text-xl font-black text-[#15121D] tracking-wider uppercase">
             PASS ✖️
           </span>
         </motion.div>
       )}
 
       {/* Profile Photo */}
-      <div className="relative w-full h-[320px] bg-[#ECE9F2] overflow-hidden">
+      <div className="relative w-full flex-1 min-h-[220px] bg-[#ECE9F2] overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={profile.photo}
@@ -96,15 +96,15 @@ export default function SwipeCard({ profile, isFront, onSwipe }: SwipeCardProps)
           className="w-full h-full object-cover pointer-events-none"
           loading="eager"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent pointer-events-none" />
 
         {/* Floating Identity Pill */}
-        <div className="absolute bottom-3 left-3 right-3 text-white">
+        <div className="absolute bottom-2.5 left-3.5 right-3.5 text-white">
           <div className="flex items-baseline gap-2">
-            <h2 className="text-2xl font-black tracking-tight drop-shadow-md">
+            <h2 className="text-xl sm:text-2xl font-black tracking-tight drop-shadow-md">
               {profile.name}
             </h2>
-            <span className="text-xl font-extrabold opacity-95">
+            <span className="text-lg sm:text-xl font-extrabold opacity-95">
               {profile.age}
             </span>
           </div>
@@ -117,17 +117,17 @@ export default function SwipeCard({ profile, isFront, onSwipe }: SwipeCardProps)
       </div>
 
       {/* Profile Bio & Details */}
-      <div className="p-4 flex-1 flex flex-col justify-between bg-white">
-        <p className="text-sm text-[#15121D] font-medium leading-snug line-clamp-2">
+      <div className="p-3.5 flex flex-col justify-between bg-white shrink-0">
+        <p className="text-xs sm:text-sm text-[#15121D] font-medium leading-snug line-clamp-2">
           {profile.bio}
         </p>
 
         {/* Interests Pills */}
         <div className="flex flex-wrap gap-1.5 pt-2">
-          {profile.interests.map((interest, idx) => (
+          {profile.interests.slice(0, 3).map((interest, idx) => (
             <span
               key={idx}
-              className={`text-[11px] font-bold px-2.5 py-1 rounded-full border border-[#15121D] shadow-[1px_1px_0px_#15121D] ${
+              className={`text-[10px] sm:text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-[#15121D] shadow-[1px_1px_0px_#15121D] ${
                 PASTEL_COLORS[idx % PASTEL_COLORS.length]
               }`}
             >
@@ -136,13 +136,13 @@ export default function SwipeCard({ profile, isFront, onSwipe }: SwipeCardProps)
           ))}
         </div>
 
-        {/* Coy Verification Micro-Badge */}
-        <div className="pt-2 flex items-center justify-between text-[11px] text-[#6D6979] border-t border-[#ECE9F2] mt-2">
+        {/* Coy Double-Blind Badge */}
+        <div className="pt-2 flex items-center justify-between text-[10px] text-[#6D6979] border-t border-[#ECE9F2] mt-2">
           <span className="flex items-center gap-1 font-semibold">
             <Sparkles className="w-3 h-3 text-[#FF3D81]" />
             100% Anonymous on Coy
           </span>
-          <span className="text-[10px] font-mono text-[#6D6979]">Double-Blind</span>
+          <span className="font-mono text-[#6D6979]">Double-Blind</span>
         </div>
       </div>
     </motion.div>

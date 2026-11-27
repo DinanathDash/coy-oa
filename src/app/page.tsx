@@ -118,30 +118,30 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F6F4FA] flex flex-col justify-between text-[#15121D]">
+    <div className="min-h-[100dvh] bg-[#F6F4FA] flex flex-col justify-between text-[#15121D] select-none">
       {/* Top Navbar */}
       <Navbar onReset={handleReset} isResetting={isResetting} />
 
       {/* Main Tab Views */}
-      <main className="flex-1 flex flex-col justify-center items-center w-full px-4 py-4 overflow-x-hidden">
+      <main className="flex-1 flex flex-col justify-center items-center w-full px-3 py-2 overflow-x-hidden">
         {isLoading ? (
           <div className="flex flex-col items-center justify-center gap-3 my-auto">
             <Loader2 className="w-8 h-8 text-[#FF3D81] animate-spin" />
             <p className="text-xs font-bold text-[#6D6979]">Loading profiles...</p>
           </div>
         ) : currentTab === "discover" ? (
-          <div className="w-full max-w-sm flex flex-col items-center flex-1 justify-center relative pb-20">
+          <div className="w-full max-w-[360px] flex flex-col items-center flex-1 justify-center relative pb-20">
             {feed.length === 0 ? (
               <EmptyFeed onReset={handleReset} isResetting={isResetting} />
             ) : (
               <>
                 {/* Discover Header Micro-hint */}
-                <div className="w-full mb-3 flex items-center justify-between px-1">
+                <div className="w-full mb-2 flex items-center justify-between px-1">
                   <div className="flex items-center gap-1.5 text-xs font-black text-[#15121D]">
                     <Sparkles className="w-4 h-4 text-[#FF3D81]" />
                     <span>Discover</span>
                   </div>
-                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white border border-[#15121D] shadow-[1px_1px_0px_#15121D]">
+                  <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white border border-[#15121D] shadow-[1px_1px_0px_#15121D]">
                     {feed.length} remaining
                   </span>
                 </div>
@@ -168,23 +168,23 @@ export default function App() {
                 </div>
 
                 {/* Desktop & Mobile Action Buttons */}
-                <div className="w-full max-w-xs flex items-center justify-center gap-8 mt-6">
+                <div className="w-full max-w-xs flex items-center justify-center gap-6 sm:gap-8 mt-4 sm:mt-5">
                   {/* Pass Button */}
                   <button
                     onClick={() => handleSwipe("pass")}
                     title="Pass (Left Arrow)"
-                    className="coy-btn w-14 h-14 rounded-full bg-white hover:bg-[#F6F4FA] flex items-center justify-center text-[#15121D] shadow-[4px_4px_0px_#15121D] active:scale-95 transition-transform"
+                    className="coy-btn w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-white hover:bg-[#F6F4FA] flex items-center justify-center text-[#15121D] shadow-[4px_4px_0px_#15121D] active:scale-95 transition-transform"
                   >
-                    <X className="w-7 h-7 stroke-[3]" />
+                    <X className="w-6 h-6 sm:w-7 sm:h-7 stroke-[3]" />
                   </button>
 
                   {/* Like Button */}
                   <button
                     onClick={() => handleSwipe("like")}
                     title="Like (Right Arrow)"
-                    className="coy-btn w-16 h-16 rounded-full bg-[#FF3D81] hover:bg-[#D81E63] flex items-center justify-center text-white shadow-[4px_4px_0px_#15121D] active:scale-95 transition-transform"
+                    className="coy-btn w-15 h-15 sm:w-16 sm:h-16 rounded-full bg-[#FF3D81] hover:bg-[#D81E63] flex items-center justify-center text-white shadow-[4px_4px_0px_#15121D] active:scale-95 transition-transform"
                   >
-                    <Heart className="w-8 h-8 fill-white stroke-white stroke-[1.5]" />
+                    <Heart className="w-7 h-7 sm:w-8 sm:h-8 fill-white stroke-white stroke-[1.5]" />
                   </button>
                 </div>
               </>
