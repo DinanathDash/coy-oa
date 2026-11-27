@@ -1,0 +1,456 @@
+{
+  "profiles": [
+    {
+      "id": "coy_01",
+      "name": "Ananya Sharma",
+      "age": 22,
+      "photo": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
+      "bio": "Architecture student & iced latte enthusiast. Probably listening to indie pop or sketching facades.",
+      "city_or_college": "IIT Delhi / South Delhi",
+      "interests": [
+        "Architecture",
+        "Indie Music",
+        "Film Photography",
+        "Filter Coffee"
+      ],
+      "has_liked_user": true
+    },
+    {
+      "id": "coy_02",
+      "name": "Rohan Mehta",
+      "age": 24,
+      "photo": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80",
+      "bio": "Product designer by day, pottery apprentice on weekends. Tell me your favorite hidden street food spot.",
+      "city_or_college": "NID Ahmedabad / Bandra",
+      "interests": [
+        "UI/UX",
+        "Pottery",
+        "Street Food",
+        "Cycling"
+      ],
+      "has_liked_user": false
+    },
+    {
+      "id": "coy_03",
+      "name": "Maya Sen",
+      "age": 23,
+      "photo": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80",
+      "bio": "Always up for midnight drives, thrift shopping, and arguing over cinema. Dogs > humans.",
+      "city_or_college": "St. Xavier's Mumbai",
+      "interests": [
+        "Cinema",
+        "Thrifting",
+        "Dogs",
+        "Late Night Talks"
+      ],
+      "has_liked_user": true
+    },
+    {
+      "id": "coy_04",
+      "name": "Kabir Verma",
+      "age": 25,
+      "photo": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80",
+      "bio": "Software engineer building cool side projects. Training for a half-marathon. Let's exchange playlists.",
+      "city_or_college": "BITS Pilani / Indiranagar, BLR",
+      "interests": [
+        "Running",
+        "Tech",
+        "Vinyl Records",
+        "Craft Beer"
+      ],
+      "has_liked_user": true
+    },
+    {
+      "id": "coy_05",
+      "name": "Rhea Kapoor",
+      "age": 21,
+      "photo": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80",
+      "bio": "Journalism major. Writing poems I'll never publish and collecting vintage postcards.",
+      "city_or_college": "Lady Shri Ram College / Delhi",
+      "interests": [
+        "Creative Writing",
+        "Museums",
+        "Matcha",
+        "Poetry"
+      ],
+      "has_liked_user": true
+    },
+    {
+      "id": "coy_06",
+      "name": "Arjun Nair",
+      "age": 23,
+      "photo": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=800&q=80",
+      "bio": "Guitarist in an alt-rock band. Big believer in sourdough bread and spontaneous road trips.",
+      "city_or_college": "Christ University / Koramangala",
+      "interests": [
+        "Guitar",
+        "Road Trips",
+        "Baking",
+        "Concerts"
+      ],
+      "has_liked_user": false
+    },
+    {
+      "id": "coy_07",
+      "name": "Aisha Khan",
+      "age": 24,
+      "photo": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80",
+      "bio": "Corporate lawyer with a serious passion for culinary experiments and contemporary art.",
+      "city_or_college": "NLSIU Bengaluru / Mumbai",
+      "interests": [
+        "Cooking",
+        "Art Galleries",
+        "Tennis",
+        "Wine Tasting"
+      ],
+      "has_liked_user": true
+    },
+    {
+      "id": "coy_08",
+      "name": "Devansh Patel",
+      "age": 22,
+      "photo": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
+      "bio": "Finance nerd who loves trekking the Western Ghats. Can make a killer shakshuka.",
+      "city_or_college": "SRCC Delhi / Gurugram",
+      "interests": [
+        "Trekking",
+        "Formula 1",
+        "Breakfast Foods",
+        "Economics"
+      ],
+      "has_liked_user": false
+    },
+    {
+      "id": "coy_09",
+      "name": "Tara Deshmukh",
+      "age": 23,
+      "photo": "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=800&q=80",
+      "bio": "Graphic designer & certified plant mom. 90% matcha latte, 10% anxiety. Let's make Spotify blends.",
+      "city_or_college": "Sir JJ School of Art / Bandra",
+      "interests": [
+        "Typography",
+        "Houseplants",
+        "Anime",
+        "Coffee"
+      ],
+      "has_liked_user": true
+    },
+    {
+      "id": "coy_10",
+      "name": "Siddharth Rao",
+      "age": 25,
+      "photo": "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=800&q=80",
+      "bio": "Aerospace researcher. Stargazing enthusiast. I have strong opinions on Christopher Nolan films.",
+      "city_or_college": "IISc Bengaluru / Malleshwaram",
+      "interests": [
+        "Astronomy",
+        "Sci-Fi",
+        "Board Games",
+        "Badminton"
+      ],
+      "has_liked_user": false
+    },
+    {
+      "id": "coy_11",
+      "name": "Priya Nambiar",
+      "age": 22,
+      "photo": "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=800&q=80",
+      "bio": "Kathak dancer meets UX researcher. Collecting book recommendations and sunny afternoon spots.",
+      "city_or_college": "Loyola College / Chennai",
+      "interests": [
+        "Classical Dance",
+        "Psychology",
+        "Book Clubs",
+        "Beaches"
+      ],
+      "has_liked_user": true
+    },
+    {
+      "id": "coy_12",
+      "name": "Zain Merchant",
+      "age": 24,
+      "photo": "https://images.unsplash.com/photo-1480429370139-e0132c086e2a?auto=format&fit=crop&w=800&q=80",
+      "bio": "Specialty coffee roaster & cocktail tinkerer. Looking for someone to test my latest concoctions on.",
+      "city_or_college": "Khar West, Mumbai",
+      "interests": [
+        "Mixology",
+        "Coffee Brewing",
+        "Jazz",
+        "Sneakers"
+      ],
+      "has_liked_user": false
+    },
+    {
+      "id": "coy_13",
+      "name": "Meera Iyer",
+      "age": 21,
+      "photo": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80",
+      "bio": "Biology student fascinated by marine ecology. Will talk for 2 hours about coral reefs.",
+      "city_or_college": "St. Stephen's College / Delhi",
+      "interests": [
+        "Marine Biology",
+        "Scuba",
+        "Nature Walks",
+        "Watercolors"
+      ],
+      "has_liked_user": false
+    },
+    {
+      "id": "coy_14",
+      "name": "Aditya Joshi",
+      "age": 25,
+      "photo": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80",
+      "bio": "Founding engineer at an AI startup. Passionate about mountain bouldering and Japanese stationery.",
+      "city_or_college": "IIT Bombay / Powai",
+      "interests": [
+        "Rock Climbing",
+        "Stationery",
+        "AI",
+        "Electronic Music"
+      ],
+      "has_liked_user": false
+    },
+    {
+      "id": "coy_15",
+      "name": "Isha Chawla",
+      "age": 23,
+      "photo": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80",
+      "bio": "Brand strategist. I know all the best dessert parlors in the city. Always down for karaoke.",
+      "city_or_college": "Ashoka University / GK II, Delhi",
+      "interests": [
+        "Desserts",
+        "Karaoke",
+        "Fashion",
+        "Podcasts"
+      ],
+      "has_liked_user": false
+    },
+    {
+      "id": "coy_16",
+      "name": "Varun Singhania",
+      "age": 24,
+      "photo": "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&w=800&q=80",
+      "bio": "Cinematographer. Chasing golden hour light and old school 35mm film cameras.",
+      "city_or_college": "FTII Pune / Versova",
+      "interests": [
+        "Cinematography",
+        "35mm Film",
+        "Film Festivals",
+        "Travel"
+      ],
+      "has_liked_user": true
+    },
+    {
+      "id": "coy_17",
+      "name": "Tanvi Hegde",
+      "age": 22,
+      "photo": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=800&q=80",
+      "bio": "Studying literature. Chronic re-reader of fantasy novels. Cat cuddler extraordinaire.",
+      "city_or_college": "Miranda House / North Campus, Delhi",
+      "interests": [
+        "Fantasy Books",
+        "Cats",
+        "Baking",
+        "Board Games"
+      ],
+      "has_liked_user": false
+    },
+    {
+      "id": "coy_18",
+      "name": "Neil Banerjee",
+      "age": 26,
+      "photo": "https://images.unsplash.com/photo-1463453091185-61582044d556?auto=format&fit=crop&w=800&q=80",
+      "bio": "Urban planner fascinated by public transit and walkable cities. Amateur woodworker.",
+      "city_or_college": "SPA Delhi / Kolkata",
+      "interests": [
+        "Urbanism",
+        "Woodworking",
+        "Architecture",
+        "Cycling"
+      ],
+      "has_liked_user": false
+    },
+    {
+      "id": "coy_19",
+      "name": "Kavya Reddy",
+      "age": 23,
+      "photo": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80",
+      "bio": "Neuroscience grad student. I love puzzle hunts, museum dates, and cold brew.",
+      "city_or_college": "University of Hyderabad / Jubilee Hills",
+      "interests": [
+        "Neuroscience",
+        "Puzzles",
+        "Escape Rooms",
+        "Cold Brew"
+      ],
+      "has_liked_user": false
+    },
+    {
+      "id": "coy_20",
+      "name": "Dhruv Saxena",
+      "age": 25,
+      "photo": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80",
+      "bio": "Sound engineer. Working on indie game audio. Tell me what song defines your current mood.",
+      "city_or_college": "Whistling Woods / Andheri",
+      "interests": [
+        "Audio Production",
+        "Indie Games",
+        "Synths",
+        "Anime"
+      ],
+      "has_liked_user": false
+    },
+    {
+      "id": "coy_21",
+      "name": "Simran Gill",
+      "age": 22,
+      "photo": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
+      "bio": "Law student with a sweet tooth. Passionate about human rights advocacy and acoustic gigs.",
+      "city_or_college": "Panjab University / Chandigarh",
+      "interests": [
+        "Advocacy",
+        "Acoustic Music",
+        "Pastries",
+        "Debating"
+      ],
+      "has_liked_user": false
+    },
+    {
+      "id": "coy_22",
+      "name": "Armaan Sethi",
+      "age": 24,
+      "photo": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80",
+      "bio": "Visual artist & muralist. Painting city walls by day, curating underground hip-hop by night.",
+      "city_or_college": "College of Art, Delhi / Hauz Khas",
+      "interests": [
+        "Street Art",
+        "Hip-hop",
+        "Skateboarding",
+        "Graphic Novels"
+      ],
+      "has_liked_user": false
+    },
+    {
+      "id": "coy_23",
+      "name": "Nandini Bose",
+      "age": 23,
+      "photo": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80",
+      "bio": "Food writer and history geek. You'll find me exploring centuries-old street food lanes.",
+      "city_or_college": "Jadavpur University / Kolkata",
+      "interests": [
+        "Culinary History",
+        "Heritage Walks",
+        "Old Cafes",
+        "Memoirs"
+      ],
+      "has_liked_user": false
+    },
+    {
+      "id": "coy_24",
+      "name": "Sameer Menon",
+      "age": 25,
+      "photo": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=800&q=80",
+      "bio": "Robotics engineer. Building drones and obsessing over specialty pour-overs.",
+      "city_or_college": "IIT Madras / Adyar, Chennai",
+      "interests": [
+        "Robotics",
+        "Drones",
+        "Pour-over",
+        "F1"
+      ],
+      "has_liked_user": false
+    },
+    {
+      "id": "coy_25",
+      "name": "Trisha Paul",
+      "age": 21,
+      "photo": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80",
+      "bio": "Psychology major. Big on mindfulness, plant parenting, and spontaneous bookstore visits.",
+      "city_or_college": "Presidency University / Kolkata",
+      "interests": [
+        "Psychology",
+        "Yoga",
+        "Thrift Stores",
+        "Tea"
+      ],
+      "has_liked_user": false
+    },
+    {
+      "id": "coy_26",
+      "name": "Karan Malhotra",
+      "age": 24,
+      "photo": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
+      "bio": "Fitness coach & nutrition consultant. Passionate about calisthenics, surfing, and acai bowls.",
+      "city_or_college": "Goa / Mumbai",
+      "interests": [
+        "Surfing",
+        "Calisthenics",
+        "Beach Volley",
+        "Nutrition"
+      ],
+      "has_liked_user": false
+    },
+    {
+      "id": "coy_27",
+      "name": "Diya Sengupta",
+      "age": 22,
+      "photo": "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=800&q=80",
+      "bio": "Film editor. Night owl. Can quote 2000s Bollywood movies on demand.",
+      "city_or_college": "SRFTI Kolkata / Bandra",
+      "interests": [
+        "Video Editing",
+        "Bollywood Trivia",
+        "Vinyl",
+        "Late Dinners"
+      ],
+      "has_liked_user": false
+    },
+    {
+      "id": "coy_28",
+      "name": "Yash Vardhan",
+      "age": 25,
+      "photo": "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=800&q=80",
+      "bio": "Renewable energy consultant. Avid cyclist and amateur sourdough baker.",
+      "city_or_college": "IIM Ahmedabad / Pune",
+      "interests": [
+        "Sustainability",
+        "Cycling",
+        "Sourdough",
+        "Podcasts"
+      ],
+      "has_liked_user": false
+    },
+    {
+      "id": "coy_29",
+      "name": "Avani Kulkarni",
+      "age": 23,
+      "photo": "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=800&q=80",
+      "bio": "Fashion merchandiser. Thrift huntress and lover of bold colors & quirky accessories.",
+      "city_or_college": "NIFT Mumbai / Bandra West",
+      "interests": [
+        "Sustainable Fashion",
+        "Thrifting",
+        "Ceramics",
+        "Matcha"
+      ],
+      "has_liked_user": false
+    },
+    {
+      "id": "coy_30",
+      "name": "Ishan Bhatia",
+      "age": 24,
+      "photo": "https://images.unsplash.com/photo-1480429370139-e0132c086e2a?auto=format&fit=crop&w=800&q=80",
+      "bio": "Game developer and indie comic enthusiast. Constantly sketching pixel art and brewing aero-press.",
+      "city_or_college": "IIIT Hyderabad / Gachibowli",
+      "interests": [
+        "Pixel Art",
+        "Game Design",
+        "Specialty Coffee",
+        "Sci-Fi"
+      ],
+      "has_liked_user": false
+    }
+  ],
+  "swipes": {},
+  "matches": []
+}
