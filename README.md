@@ -11,7 +11,6 @@
 [![Tailwind CSS](https://shieldcn.dev/badge/Tailwind_CSS-v4-38bdf8.svg?logo=tailwindcss)](https://tailwindcss.com/)
 [![Framer Motion](https://shieldcn.dev/badge/Framer_Motion-14.x-f43f5e.svg?logo=framer)](https://www.framer.com/motion/)
 [![Tests](https://shieldcn.dev/badge/Tests-25_Passing-10b981.svg)](./test/suite.ts)
-[![License](https://shieldcn.dev/badge/License-MIT-purple.svg)](./LICENSE)
 
 </div>
 
