@@ -5,7 +5,13 @@ export const metadata: Metadata = {
   title: "Coy • Discover",
   description: "Find out if your crush likes you back. 100% anonymous double-blind discovery.",
   icons: {
-    icon: "/favicon.svg",
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    apple: [
+      { url: "/apple-icon.svg", type: "image/svg+xml" },
+    ],
   },
 };
 

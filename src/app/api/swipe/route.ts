@@ -2,18 +2,41 @@ import { NextRequest, NextResponse } from "next/server";
 import { recordSwipe } from "@/lib/db";
 
 export async function POST(request: NextRequest) {
+  let body: any;
   try {
-    const body = await request.json();
-    const { profileId, action } = body;
+    body = await request.json();
+  } catch {
+    return NextResponse.json(
+      { success: false, error: "Malformed request. Valid JSON body required." },
+      { status: 400 }
+    );
+  }
 
-    if (!profileId || !action || !["like", "pass"].includes(action)) {
+  const { profileId, action } = body || {};
+
+  if (!profileId || typeof profileId !== "string") {
+    return NextResponse.json(
+      { success: false, error: "Missing or invalid 'profileId' (must be a non-empty string)." },
+      { status: 400 }
+    );
+  }
+
+  if (!action || !["like", "pass"].includes(action)) {
+    return NextResponse.json(
+      { success: false, error: "Missing or invalid 'action'. Must be either 'like' or 'pass'." },
+      { status: 400 }
+    );
+  }
+
+  try {
+    const result = recordSwipe(profileId, action as "like" | "pass");
+
+    if (!result) {
       return NextResponse.json(
-        { success: false, error: "Invalid payload. profileId and action ('like' | 'pass') required." },
-        { status: 400 }
+        { success: false, error: `Profile with id '${profileId}' was not found.` },
+        { status: 404 }
       );
     }
-
-    const result = recordSwipe(profileId, action);
 
     return NextResponse.json({
       success: true,
@@ -23,8 +46,15 @@ export async function POST(request: NextRequest) {
       matchedProfile: result.matchedProfile || null,
     });
   } catch (error: any) {
+    if (error.message?.includes("not found")) {
+      return NextResponse.json(
+        { success: false, error: error.message },
+        { status: 404 }
+      );
+    }
+
     return NextResponse.json(
-      { success: false, error: error.message || "Failed to record swipe" },
+      { success: false, error: error.message || "Failed to process swipe" },
       { status: 500 }
     );
   }

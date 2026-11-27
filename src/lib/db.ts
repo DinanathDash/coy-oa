@@ -50,10 +50,23 @@ function readDb(): DatabaseSchema {
   }
 }
 
+/**
+ * Safely writes database data atomically using a temporary file and rename
+ * to prevent half-written files and race conditions under concurrent requests.
+ */
 function writeDb(data: DatabaseSchema): void {
+  const tmpPath = `${DB_PATH}.${Date.now()}.${Math.random().toString(36).slice(2)}.tmp`;
   try {
-    fs.writeFileSync(DB_PATH, JSON.stringify(data, null, 2), "utf-8");
+    fs.writeFileSync(tmpPath, JSON.stringify(data, null, 2), "utf-8");
+    fs.renameSync(tmpPath, DB_PATH);
   } catch (err) {
+    if (fs.existsSync(tmpPath)) {
+      try {
+        fs.unlinkSync(tmpPath);
+      } catch {
+        // ignore cleanup error
+      }
+    }
     console.error("Failed to write database file:", err);
     throw new Error("Could not write database");
   }
@@ -61,13 +74,13 @@ function writeDb(data: DatabaseSchema): void {
 
 /**
  * Returns profiles that the user has not swiped on yet.
- * Strips `has_liked_user` to preserve Coy's double-blind privacy promise.
+ * Strips `has_liked_user` to guarantee Coy's double-blind privacy promise.
  */
 export function getFeed(): PublicProfile[] {
   const db = readDb();
-  const swipedIds = new Set(Object.keys(db.swipes));
+  const swipedIds = new Set(Object.keys(db.swipes || {}));
 
-  return db.profiles
+  return (db.profiles || [])
     .filter((p) => !swipedIds.has(p.id))
     .map(({ has_liked_user, ...publicData }) => publicData);
 }
@@ -79,13 +92,16 @@ export function getFeed(): PublicProfile[] {
 export function recordSwipe(
   profileId: string,
   action: "like" | "pass"
-): { isMatch: boolean; matchedProfile?: PublicProfile } {
+): { isMatch: boolean; matchedProfile?: PublicProfile } | null {
   const db = readDb();
-  const profile = db.profiles.find((p) => p.id === profileId);
+  const profile = (db.profiles || []).find((p) => p.id === profileId);
 
   if (!profile) {
-    throw new Error(`Profile ${profileId} not found`);
+    return null;
   }
+
+  if (!db.swipes) db.swipes = {};
+  if (!db.matches) db.matches = [];
 
   // Record the swipe
   db.swipes[profileId] = {
@@ -121,9 +137,9 @@ export function recordSwipe(
  */
 export function getMatches(): Array<PublicProfile & { matchedAt: string }> {
   const db = readDb();
-  const matchMap = new Map(db.matches.map((m) => [m.profileId, m.matchedAt]));
+  const matchMap = new Map((db.matches || []).map((m) => [m.profileId, m.matchedAt]));
 
-  return db.profiles
+  return (db.profiles || [])
     .filter((p) => matchMap.has(p.id))
     .map(({ has_liked_user, ...pub }) => ({
       ...pub,

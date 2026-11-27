@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { RotateCcw } from "lucide-react";
 
 interface NavbarProps {
@@ -13,13 +12,11 @@ export default function Navbar({ onReset, isResetting }: NavbarProps) {
     <header className="sticky top-0 z-30 w-full bg-white/90 backdrop-blur-md border-b-2 border-[#15121D]">
       <div className="max-w-md mx-auto px-4 h-14 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Image
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
             src="/coy-wordmark.svg"
             alt="Coy"
-            width={78}
-            height={28}
-            priority
-            className="h-7 w-auto"
+            className="h-7 w-auto object-contain select-none"
           />
         </div>
 
